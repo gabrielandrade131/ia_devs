@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IAExplica — Portal Interativo de Educação sobre IA</title>
+  <!-- Google Fonts: Inter e Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Link de Acessibilidade para Leitores de Tela -->
+  <a href="#conteudo-principal" class="sr-only-focusable">Pular para o conteúdo principal</a>
+
+  <!-- Barra Superior de Acessibilidade -->
+  <div class="barra-acessibilidade" role="complementary" aria-label="Controles de Acessibilidade">
+    <div class="container-acessibilidade">
+      <span class="info-atalhos">Atalhos: <kbd>Ctrl+F10</kbd> Menu | <kbd>Ctrl+F11</kbd> Alto Contraste</span>
+      <div class="controles-acessibilidade">
+        <button id="btn-contraste" class="btn-acessibilidade" aria-label="Alternar Alto Contraste" title="Alternar Alto Contraste (Ctrl+F11)">
+          🌓 Alto Contraste
+        </button>
+        <button id="btn-aumentar-fonte" class="btn-acessibilidade" aria-label="Aumentar tamanho do texto" title="Aumentar Fonte">
+          A+
+        </button>
+        <button id="btn-diminuir-fonte" class="btn-acessibilidade" aria-label="Diminuir tamanho do texto" title="Diminuir Fonte">
+          A-
+        </button>
+        <button id="btn-reset-fonte" class="btn-acessibilidade" aria-label="Resetar tamanho do texto" title="Resetar Fonte">
+          Normal
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-layout">
+    <!-- Menu Lateral / Navegação -->
+    <nav class="sidebar" aria-label="Menu Principal" id="menu-navegacao">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">🧠</span>
+          <span class="logo-text">IA<span>Explica</span></span>
+        </div>
+        <p class="logo-sub">Educação e Inclusão em IA</p>
+      </div>
+
+      <ul class="nav-links">
+        <li>
+          <button class="nav-link active" data-tab="visao-geral" aria-current="page">
+            <span class="nav-icon">📊</span> Visão Geral
+          </button>
+        </li>
+        <li>
+          <button class="nav-link" data-tab="conteudos">
+            <span class="nav-icon">📚</span> Conteúdos Acadêmicos
+          </button>
+        </li>
+        <li>
+          <button class="nav-link" data-tab="simulador">
+            <span class="nav-icon">⚡</span> Simulador de Neurônio
+          </button>
+        </li>
+        <li>
+          <button class="nav-link" data-tab="quiz">
+            <span class="nav-icon">📝</span> Quiz de Fixação
+          </button>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <p class="parceiro-nome">ITEC Niterói</p>
+        <p class="parceiro-sub">Parceiro de Extensão</p>
+      </div>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <main id="conteudo-principal" class="main-content" tabindex="-1">
+      <header class="content-header">
+        <div>
+          <h1 id="titulo-pagina">Visão Geral</h1>
+          <p class="subtitulo-pagina" id="subtitulo-pagina">Portal interativo para introdução a conceitos de Inteligência Artificial.</p>
+        </div>
+        <div class="user-profile">
+          <div class="user-avatar" aria-hidden="true">GR</div>
+          <div class="user-info">
+            <span class="user-name">Gabriel Roza</span>
+            <span class="user-role">Desenvolvedor do Portal</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- SEÇÃO: VISÃO GERAL -->
+      <section id="tab-visao-geral" class="tab-section active">
+        <div class="section-header">
+          <h2 class="section-title">Bem-vindo ao IAExplica</h2>
+          <p class="section-description">Este portal foi desenvolvido como atividade de extensão universitária para democratizar o acesso aos conceitos de Inteligência Artificial para desenvolvedores iniciantes e estudantes da comunidade local de Niterói.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon icon-blue">📚</div>
+            <div class="stat-data">
+              <span class="stat-value">8</span>
+              <span class="stat-label">Módulos Acadêmicos</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon icon-purple">⚡</div>
+            <div class="stat-data">
+              <span class="stat-value">1</span>
+              <span class="stat-label">Simulador de Neurônio</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon icon-green">📝</div>
+            <div class="stat-data">
+              <span class="stat-value">5</span>
+              <span class="stat-label">Questões do Quiz</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon icon-orange">🤝</div>
+            <div class="stat-data">
+              <span class="stat-value">100%</span>
+              <span class="stat-label">Gratuito e Aberto</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-block">
+          <h3>🧠 A Importância da IA para Desenvolvedores</h3>
+          <p>Com a ascensão rápida da tecnologia, compreender as fundações da <span class="highlight-text">Inteligência Artificial</span>, como ela funciona internamente, as Redes Neurais e os Modelos Generativos, tornou-se um diferencial competitivo crucial para desenvolvedores de software.</p>
+          <p>O <strong>IAExplica</strong> traduz a ementa técnica da disciplina "Inteligência Artificial para Devs" em explicações simples, elementos visuais interativos e um quiz prático para testar o conhecimento.</p>
+        </div>
+
+        <div class="concept-grid">
+          <div class="concept-card concept-blue">
+            <h4>💡 Redes Neurais</h4>
+            <p>Modelos matemáticos inspirados no cérebro humano criados para resolver problemas complexos de aproximação de funções e classificação.</p>
+          </div>
+          <div class="concept-card concept-purple">
+            <h4>🤖 Deep Learning</h4>
+            <p>Subcampo de Machine Learning com redes neurais multicamadas que extraem características de dados brutos de forma autônoma.</p>
+          </div>
+          <div class="concept-card concept-green">
+            <h4>✨ IA Generativa</h4>
+            <p>Modelos capazes de gerar novos textos, imagens ou códigos com base no padrão aprendido a partir de conjuntos de dados massivos.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO: CONTEÚDOS ACADÊMICOS -->
+      <section id="tab-conteudos" class="tab-section">
+        <div class="section-header">
+          <h2 class="section-title">Ementa e Temas Acadêmicos</h2>
+          <p class="section-description">Abaixo estão os 8 módulos principais abordados em nossa ementa acadêmica, acompanhados de resumos interativos desenvolvidos para estudo livre.</p>
+        </div>
+
+        <div class="themes-grid">
+          <div class="theme-card" data-gradient="blue">
+            <span class="theme-card-icon">1️⃣</span>
+            <div class="theme-card-number">Tema 1</div>
+            <h4 class="theme-card-title">Introdução à IA</h4>
+            <p class="theme-card-desc">Histórico, definições iniciais, IA Forte vs. Fraca e áreas de aplicação atuais.</p>
+            <span class="theme-card-tag tag-blue">Concluído</span>
+          </div>
+
+          <div class="theme-card" data-gradient="purple">
+            <span class="theme-card-icon">2️⃣</span>
+            <div class="theme-card-number">Tema 2</div>
+            <h4 class="theme-card-title">Fundamentos de IA</h4>
+            <p class="theme-card-desc">Lógica, representação de conhecimento, árvores de decisão e algoritmos de busca.</p>
+            <span class="theme-card-tag tag-purple">Concluído</span>
+          </div>
+
+          <div class="theme-card" data-gradient="cyan">
+            <span class="theme-card-icon">3️⃣</span>
+            <div class="theme-card-number">Tema 3</div>
+            <h4 class="theme-card-title">Sistemas de Machine Learning</h4>
+            <p class="theme-card-desc">Aprendizado Supervisionado, Não Supervisionado e por Reforço, além de modelos de regressão.</p>
+            <span class="theme-card-tag tag-cyan">Concluído</span>
+          </div>
+
+          <div class="theme-card" data-gradient="green">
+            <span class="theme-card-icon">4️⃣</span>
+            <div class="theme-card-number">Tema 4</div>
+            <h4 class="theme-card-title">Redes Neurais Artificiais (RNA)</h4>
+            <p class="theme-card-desc">Funcionamento do Perceptron, pesos, biases, funções de ativação e backpropagation.</p>
+            <span class="theme-card-tag tag-green">Concluído</span>
+          </div>
+
+          <div class="theme-card" data-gradient="pink">
+            <span class="theme-card-icon">5️⃣</span>
+            <div class="theme-card-number">Tema 5</div>
+            <h4 class="theme-card-title">Deep Learning</h4>
+            <p class="theme-card-desc">Redes Multicamadas (MLP), Redes Convolucionais (CNN) para imagens e Redes Recorrentes (RNN).</p>
+            <span class="theme-card-tag tag-pink">Concluído</span>
+          </div>
+
+          <div class="theme-card" data-gradient="orange">
+            <span class="theme-card-icon">6️⃣</span>
+            <div class="theme-card-number">Tema 6</div>
+            <h4 class="theme-card-title">Visão Computacional</h4>
+            <p class="theme-card-desc">Processamento digital de imagens, detecção de objetos, segmentação e reconhecimento facial.</p>
+            <span class="theme-card-tag tag-orange">Concluído</span>
+          </div>
+
+          <div class="theme-card" data-gradient="blue">
+            <span class="theme-card-icon">7️⃣</span>
+            <div class="theme-card-number">Tema 7</div>
+            <h4 class="theme-card-title">Processamento de Linguagem Natural (PLN)</h4>
+            <p class="theme-card-desc">Análise de sentimentos, tokenização, embeddings de texto e modelos de tradução.</p>
+            <span class="theme-card-tag tag-blue">Concluído</span>
+          </div>
+
+          <div class="theme-card" data-gradient="purple">
+            <span class="theme-card-icon">8️⃣</span>
+            <div class="theme-card-number">Tema 8</div>
+            <h4 class="theme-card-title">IA Generativa para Devs</h4>
+            <p class="theme-card-desc">LLMs (Large Language Models), engenharia de prompts, APIs da OpenAI/Gemini e RAG.</p>
+            <span class="theme-card-tag tag-purple">Concluído</span>
+          </div>
+        </div>
+
+        <div class="content-block">
+          <h3>📌 Detalhes dos Temas Essenciais</h3>
+          
+          <div class="expandable">
+            <button class="expandable-header" aria-expanded="false">
+              <h4><span>💡</span> Como Funciona uma Rede Neural?</h4>
+              <span class="expandable-arrow">▼</span>
+            </button>
+            <div class="expandable-content">
+              <p>Uma Rede Neural Artificial é composta por camadas de nós interconectados (neurônios artificiais). Cada conexão possui um <strong>peso</strong> que multiplica o valor de entrada. Um <strong>bias</strong> é adicionado ao resultado, que então passa por uma <strong>função de ativação</strong> para determinar a saída.</p>
+              <p>Durante o treinamento, o algoritmo calcula o erro da saída em relação ao resultado desejado e ajusta os pesos recursivamente via <strong>Backpropagation</strong> e otimizadores como o Gradiente Descendente.</p>
+            </div>
+          </div>
+
+          <div class="expandable">
+            <button class="expandable-header" aria-expanded="false">
+              <h4><span>✨</span> O que é Engenharia de Prompts e IA Generativa?</h4>
+              <span class="expandable-arrow">▼</span>
+            </button>
+            <div class="expandable-content">
+              <p>A IA Generativa baseia-se em arquiteturas baseadas em <strong>Transformers</strong> (como o GPT e o Gemini) que processam sequências de dados massivas e aprendem contextos linguísticos profundos. A <strong>Engenharia de Prompts</strong> é a técnica de formular instruções textuais otimizadas de modo a extrair o comportamento ou resposta ideal dos modelos de linguagem.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO: SIMULADOR DE NEURÔNIO -->
+      <section id="tab-simulador" class="tab-section">
+        <div class="section-header">
+          <h2 class="section-title">Simulador Interativo de Neurônio Artificial</h2>
+          <p class="section-description">Ajuste os valores de entrada e pesos abaixo para ver como o neurônio (Perceptron) processa os sinais usando a função de ativação degrau (Step Function).</p>
+        </div>
+
+        <div class="content-block">
+          <h3>⚡ Processamento e Ativação</h3>
+          <p>Fórmula de Cálculo: <strong>Soma = (Entrada 1 × Peso 1) + (Entrada 2 × Peso 2) + Bias</strong></p>
+          <p>Função de Ativação (Degrau): <strong>Saída = 1 se Soma ≥ 0; Caso contrário, Saída = 0</strong></p>
+
+          <div class="neuron-viz">
+            <div class="neuron-layer">
+              <div class="neuron-layer-label">Entradas</div>
+              <div class="neuron neuron-input" id="node-x1">X1</div>
+              <div class="neuron neuron-input" id="node-x2">X2</div>
+            </div>
+            
+            <div class="layer-connections">
+              <div class="connection-line"></div>
+              <div class="connection-line"></div>
+            </div>
+
+            <div class="neuron-layer">
+              <div class="neuron-layer-label">Neurônio</div>
+              <div class="neuron neuron-hidden" id="node-sum">∑</div>
+            </div>
+
+            <div class="layer-connections">
+              <div class="connection-line"></div>
+            </div>
+
+            <div class="neuron-layer">
+              <div class="neuron-layer-label">Saída</div>
+              <div class="neuron neuron-output" id="node-out">Y</div>
+            </div>
+          </div>
+
+          <div style="margin-top: 1.5rem;">
+            <div class="metric-bar-group">
+              <div class="metric-bar-item">
+                <div class="metric-bar-label">
+                  <span class="metric-bar-name">Entrada 1 (X1)</span>
+                  <span class="metric-bar-value" id="val-x1">1</span>
+                </div>
+                <input type="range" id="input-x1" min="-2" max="2" step="0.5" value="1" style="width: 100%;">
+              </div>
+
+              <div class="metric-bar-item">
+                <div class="metric-bar-label">
+                  <span class="metric-bar-name">Peso 1 (W1)</span>
+                  <span class="metric-bar-value" id="val-w1">0.5</span>
+                </div>
+                <input type="range" id="input-w1" min="-2" max="2" step="0.1" value="0.5" style="width: 100%;">
+              </div>
+
+              <div class="metric-bar-item">
+                <div class="metric-bar-label">
+                  <span class="metric-bar-name">Entrada 2 (X2)</span>
+                  <span class="metric-bar-value" id="val-x2">1</span>
+                </div>
+                <input type="range" id="input-x2" min="-2" max="2" step="0.5" value="1" style="width: 100%;">
+              </div>
+
+              <div class="metric-bar-item">
+                <div class="metric-bar-label">
+                  <span class="metric-bar-name">Peso 2 (W2)</span>
+                  <span class="metric-bar-value" id="val-w2">-0.8</span>
+                </div>
+                <input type="range" id="input-w2" min="-2" max="2" step="0.1" value="-0.8" style="width: 100%;">
+              </div>
+
+              <div class="metric-bar-item">
+                <div class="metric-bar-label">
+                  <span class="metric-bar-name">Bias (B)</span>
+                  <span class="metric-bar-value" id="val-bias">0.1</span>
+                </div>
+                <input type="range" id="input-bias" min="-2" max="2" step="0.1" value="0.1" style="width: 100%;">
+              </div>
+            </div>
+
+            <div class="info-box info" style="margin-top: 1.5rem;">
+              <span class="info-box-icon">ℹ️</span>
+              <div>
+                <strong>Resultado do Processamento:</strong>
+                <p id="resultado-calculo">Soma ponderada = 0.5 × 1 + (-0.8) × 1 + 0.1 = -0.2. Como Soma < 0, a saída ativada Y = 0.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO: QUIZ DE FIXAÇÃO -->
+      <section id="tab-quiz" class="tab-section">
+        <div class="section-header">
+          <h2 class="section-title">Quiz de Fixação sobre IA</h2>
+          <p class="section-description">Responda às 5 questões abaixo para validar seus conhecimentos sobre os conceitos acadêmicos estudados nesta matéria.</p>
+        </div>
+
+        <div class="quiz-score-bar">
+          <span class="quiz-score-label">Pontuação Atual:</span>
+          <span class="quiz-score-value" id="quiz-score">0 / 5</span>
+          <button class="quiz-reset-btn" id="btn-reset-quiz">Reiniciar Quiz</button>
+        </div>
+
+        <div class="quiz-container">
+          <!-- Questão 1 -->
+          <div class="quiz-question" id="q1">
+            <span class="quiz-question-number">Questão 1</span>
+            <div class="quiz-question-text">Qual das alternativas abaixo melhor descreve o papel dos "pesos" em uma Rede Neural Artificial?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-question="1" data-correct="false">
+                <span class="quiz-option-marker">A</span>
+                Definir a taxa de aprendizado e o número de épocas de treino.
+              </button>
+              <button class="quiz-option" data-question="1" data-correct="true">
+                <span class="quiz-option-marker">B</span>
+                Ajustar a força da conexão entre neurônios para ponderar a importância de cada entrada.
+              </button>
+              <button class="quiz-option" data-question="1" data-correct="false">
+                <span class="quiz-option-marker">C</span>
+                Indicar o número de camadas ocultas existentes na arquitetura da rede.
+              </button>
+            </div>
+            <div class="quiz-feedback correct">Correto! Os pesos definem a força e importância relativa de cada conexão de entrada.</div>
+            <div class="quiz-feedback wrong">Incorreto. Os pesos na verdade servem para ponderar a influência de cada recurso de entrada na ativação do neurônio.</div>
+          </div>
+
+          <!-- Questão 2 -->
+          <div class="quiz-question" id="q2">
+            <span class="quiz-question-number">Questão 2</span>
+            <div class="quiz-question-text">O que é a função de ativação "ReLU" amplamente usada em Deep Learning?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-question="2" data-correct="false">
+                <span class="quiz-option-marker">A</span>
+                Uma função linear simples que apenas soma as entradas sem qualquer limite.
+              </button>
+              <button class="quiz-option" data-question="2" data-correct="true">
+                <span class="quiz-option-marker">B</span>
+                Uma função não-linear que retorna a própria entrada se positiva, e zero caso contrário.
+              </button>
+              <button class="quiz-option" data-question="2" data-correct="false">
+                <span class="quiz-option-marker">C</span>
+                Uma função sigmoid que restringe os valores de saída entre -1 e 1.
+              </button>
+            </div>
+            <div class="quiz-feedback correct">Correto! A função ReLU (Rectified Linear Unit) retorna max(0, x), introduzindo não-linearidade à rede.</div>
+            <div class="quiz-feedback wrong">Incorreto. A ReLU é definida como max(0, x), retornando 0 para entradas negativas e a própria entrada para positivas.</div>
+          </div>
+
+          <!-- Questão 3 -->
+          <div class="quiz-question" id="q3">
+            <span class="quiz-question-number">Questão 3</span>
+            <div class="quiz-question-text">O algoritmo de "Backpropagation" é fundamental para qual tarefa nas Redes Neurais?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-question="3" data-correct="true">
+                <span class="quiz-option-marker">A</span>
+                Calcular o erro na camada de saída e retropropagar para atualizar pesos e biases.
+              </button>
+              <button class="quiz-option" data-question="3" data-correct="false">
+                <span class="quiz-option-marker">B</span>
+                Fazer a vetorização inicial de dados textuais e tokenização.
+              </button>
+              <button class="quiz-option" data-question="3" data-correct="false">
+                <span class="quiz-option-marker">C</span>
+                Selecionar as melhores hiper-parâmetros aleatoriamente no início da execução.
+              </button>
+            </div>
+            <div class="quiz-feedback correct">Correto! O Backpropagation distribui a responsabilidade do erro e guia os ajustes de pesos.</div>
+            <div class="quiz-feedback wrong">Incorreto. O Backpropagation calcula os gradientes do erro e os propaga de volta para guiar a atualização dos pesos da rede.</div>
+          </div>
+
+          <!-- Questão 4 -->
+          <div class="quiz-question" id="q4">
+            <span class="quiz-question-number">Questão 4</span>
+            <div class="quiz-question-text">Em qual dos tipos de aprendizado o modelo aprende com base em feedbacks de recompensa ou penalidade?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-question="4" data-correct="false">
+                <span class="quiz-option-marker">A</span>
+                Aprendizado Supervisionado
+              </button>
+              <button class="quiz-option" data-question="4" data-correct="false">
+                <span class="quiz-option-marker">B</span>
+                Aprendizado Não Supervisionado
+              </button>
+              <button class="quiz-option" data-question="4" data-correct="true">
+                <span class="quiz-option-marker">C</span>
+                Aprendizado por Reforço
+              </button>
+            </div>
+            <div class="quiz-feedback correct">Correto! No Aprendizado por Reforço, o agente aprende a maximizar uma recompensa ao interagir com o ambiente.</div>
+            <div class="quiz-feedback wrong">Incorreto. O Aprendizado por Reforço é o paradigma baseado em recompensas e penalidades recebidas a partir de ações tomadas.</div>
+          </div>
+
+          <!-- Questão 5 -->
+          <div class="quiz-question" id="q5">
+            <span class="quiz-question-number">Questão 5</span>
+            <div class="quiz-question-text">Qual o papel do "RAG" (Retrieval-Augmented Generation) em sistemas com Modelos de Linguagem (LLM)?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-question="5" data-correct="true">
+                <span class="quiz-option-marker">A</span>
+                Recuperar informações de bases de dados externas e injetá-las no prompt para evitar alucinações.
+              </button>
+              <button class="quiz-option" data-question="5" data-correct="false">
+                <span class="quiz-option-marker">B</span>
+                Comprimir o tamanho físico dos arquivos de pesos do modelo no disco rígido.
+              </button>
+              <button class="quiz-option" data-question="5" data-correct="false">
+                <span class="quiz-option-marker">C</span>
+                Treinar um novo modelo de linguagem do zero usando GPUs.
+              </button>
+            </div>
+            <div class="quiz-feedback correct">Correto! O RAG permite que LLMs acessem fatos atualizados de bases de dados privadas sem necessidade de re-treinamento caro.</div>
+            <div class="quiz-feedback wrong">Incorreto. RAG é a técnica que combina recuperação de documentos externos com a geração de textos para enriquecer os prompts do LLM.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
